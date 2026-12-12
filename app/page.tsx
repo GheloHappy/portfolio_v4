@@ -4,127 +4,29 @@ import profile from "../data/profile";
 import TechIcon from "./components/TechIcon";
 import experience from "../data/experience";
 import FeaturedProjects from "./components/FeaturedProjects";
-import Footer from "./components/Footer";
+import HeroPortrait from "./components/HeroPortrait";
 
 export default function Home() {
   return (
     <>
       {/* ────── Hero ────── */}
-      <section
-        id="home"
-        className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl flex-col items-center px-6 sm:px-10 lg:flex-row lg:px-16"
-      >
-        {/* Left */}
-        <div className="flex flex-1 flex-col justify-center py-10 lg:py-24">
-          <p className="animate-fade-in-up delay-1 text-base font-medium uppercase tracking-widest text-primary sm:text-lg">
-            {profile.role}
+      <section id="home" className="hero">
+        <HeroPortrait />
+        <div className="intro animate-fade-in-up">
+          <p className="eyebrow">Full Stack Developer</p>
+          <h1>Ghelonico <em>Maligaya</em></h1>
+          <p className="summary">
+            Based in the {profile.location}, I build web, mobile, and desktop
+            applications that simplify everyday work.
           </p>
-
-          <h1 className="animate-fade-in-up delay-2 mt-6 text-3xl font-bold leading-tight text-text sm:text-4xl lg:text-5xl xl:text-6xl">
-            I build{" "}
-            <span className="text-primary">
-              web, desktop <br className="hidden sm:block" />
-              and mobile
-            </span>{" "}
-            applications that deliver real business value.
-          </h1>
-
-          <p className="animate-fade-in-up delay-3 mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {profile.description}
-          </p>
-
           <HeroActions />
-        </div>
-
-        {/* Right */}
-        <div className="relative flex flex-1 items-center justify-center pb-8 lg:py-16">
-          {/* Glow behind the snippet */}
-          <div className="absolute -inset-4 animate-sweep rounded-3xl bg-gradient-to-b from-primary/20 via-primary/5 to-transparent blur-2xl" />
-
-          <div className="relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
-            {/* Header */}
-            <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-red-500" />
-              <span className="h-3 w-3 rounded-full bg-yellow-500" />
-              <span className="h-3 w-3 rounded-full bg-green-500" />
-              <span className="ml-2 text-xs text-muted">ghelonico -- zsh</span>
-            </div>
-
-            {/* Body */}
-            <div className="space-y-2 p-4 font-mono text-xs sm:p-5 sm:text-sm">
-              <div>
-                <span className="text-green-500">❯</span>{" "}
-                <span className="text-blue-500">cat</span>{" "}
-                <span className="text-yellow-500">profile.json</span>
-              </div>
-
-              <div className="space-y-1 pl-3 text-xs sm:pl-4 sm:text-sm">
-                <div>
-                  <span className="text-purple-500">&quot;name&quot;</span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">
-                    &quot;{profile.name}&quot;
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-500">&quot;role&quot;</span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">
-                    &quot;{profile.role}&quot;
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-500">&quot;location&quot;</span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">
-                    &quot;{profile.location}&quot;
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-500">&quot;email&quot;</span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">
-                    &quot;{profile.email}&quot;
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-500">
-                    &quot;experience&quot;
-                  </span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">
-                    &quot;{profile.experience}&quot;
-                  </span>
-                </div>
-                <div>
-                  <span className="text-purple-500">&quot;expertise&quot;</span>{" "}
-                  <span className="text-muted">:</span>{" "}
-                  <span className="text-green-500">[</span>
-                </div>
-                {profile.expertise.map((item, i) => (
-                  <div key={item} className="pl-3 text-green-500 sm:pl-4">
-                    &quot;{item}&quot;
-                    {i < profile.expertise.length - 1 ? "," : ""}
-                  </div>
-                ))}
-                <div>
-                  <span className="text-green-500">]</span>
-                </div>
-              </div>
-
-              <div className="pt-0 sm:pt-1">
-                <span className="text-green-500">❯</span>{" "}
-                <span className="animate-pulse text-text">_</span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* ────── Projects ────── */}
       <section
         id="projects"
-        className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-6 py-10 sm:px-10 sm:py-16 lg:px-16"
+        className="mx-auto flex max-w-7xl items-center px-6 py-16 sm:px-10 sm:py-24 lg:px-16"
       >
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -138,7 +40,7 @@ export default function Home() {
             </div>
             <a
               href="/projects"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex shrink-0 items-center gap-2 rounded-sm border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text transition-colors hover:border-primary/50 hover:text-primary"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -164,7 +66,7 @@ export default function Home() {
       {/* ────── Tech Stack ────── */}
       <section
         id="tech-stack"
-        className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-6 py-10 sm:px-10 sm:py-16 lg:px-16"
+        className="mx-auto flex max-w-7xl items-center px-6 py-16 sm:px-10 sm:py-24 lg:px-16"
       >
         <div className="mx-auto w-full max-w-5xl">
           <p className="text-base font-medium uppercase tracking-widest text-primary sm:text-lg">
@@ -180,7 +82,7 @@ export default function Home() {
               <div key={category.label}>
                 <h3 className="flex items-center gap-2 text-lg font-semibold text-text">
                   <span
-                    className={`h-2.5 w-2.5 rounded-full ${category.color}`}
+                    className="h-2 w-2 rotate-45 bg-primary"
                   />
                   {category.label}
                 </h3>
@@ -188,7 +90,7 @@ export default function Home() {
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:border-primary/30 hover:text-text"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:border-primary/30 hover:text-text"
                     >
                       <TechIcon name={item} />
                       {item}
@@ -204,7 +106,7 @@ export default function Home() {
       {/* ────── About ────── */}
       <section
         id="about"
-        className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-6 py-10 sm:px-10 sm:py-16 lg:px-16"
+        className="mx-auto flex max-w-7xl items-center px-6 py-16 sm:px-10 sm:py-24 lg:px-16"
       >
         <div className="mx-auto w-full max-w-4xl">
           <p className="text-base font-medium uppercase tracking-widest text-primary sm:text-lg">
@@ -212,23 +114,18 @@ export default function Home() {
           </p>
 
           <h2 className="mt-4 text-3xl font-bold text-text sm:text-4xl lg:text-5xl">
-            Turning complex problems into{" "}
-            <span className="text-primary">elegant, scalable</span> solutions.
+            How I <span className="text-primary">work</span>
           </h2>
-
-          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted sm:mt-10 sm:text-lg">
+          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
             <p>
-              I&apos;m a full-stack developer with a passion for building
-              software that makes a difference. With years of experience across
-              web, mobile, and desktop platforms, I focus on writing clean,
-              maintainable code that delivers real business outcomes.
+              For over six years, I’ve built software for startups and established
+              companies. I start by learning how people do their jobs and where
+              they lose time.
             </p>
             <p>
-              My approach is simple: understand the problem deeply, design with
-              the end-user in mind, and build systems that scale. I&apos;ve
-              worked with startups and established companies alike, helping them
-              streamline operations, launch products, and grow their digital
-              presence.
+              That shapes everything from the screens people use every day to
+              the database behind them. I keep the code straightforward so the
+              next developer can pick it up and extend it.
             </p>
           </div>
 
@@ -306,7 +203,7 @@ export default function Home() {
       {/* ────── Contact ────── */}
       <section
         id="contact"
-        className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-6 py-10 sm:px-10 sm:py-16 lg:px-16"
+        className="mx-auto flex max-w-7xl items-center px-6 py-16 sm:px-10 sm:py-24 lg:px-16"
       >
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-base font-medium uppercase tracking-widest text-primary sm:text-lg">
@@ -325,7 +222,7 @@ export default function Home() {
           <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-primary-hover"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -347,7 +244,7 @@ export default function Home() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-primary/50 hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-primary/50 hover:text-primary"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

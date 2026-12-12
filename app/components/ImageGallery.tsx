@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import Image from "next/image";
+import { useState, useEffect, useCallback } from 'react';
 
 interface ImageGalleryProps {
   images: string[];
@@ -19,6 +20,7 @@ export default function ImageGallery({
   onPrev,
   onNext,
 }: ImageGalleryProps) {
+  const [failed, setFailed] = useState<string[]>([]);
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -96,12 +98,20 @@ export default function ImageGallery({
       )}
 
       {/* Image */}
-      <img
-        src={images[currentIndex]}
-        alt={`${title} - ${currentIndex + 1}`}
-        className="max-h-[85vh] max-w-full rounded-xl object-contain"
-        onClick={(e) => e.stopPropagation()}
-      />
+      {failed.includes(images[currentIndex]) ? (
+        <p role="status" className="px-16 text-center text-white">Preview unavailable</p>
+      ) : (
+        <Image
+          src={images[currentIndex]}
+          alt={`${title} - ${currentIndex + 1}`}
+          width={1600}
+          height={900}
+          unoptimized
+          className="h-auto max-h-[85vh] w-auto max-w-full object-contain"
+          onError={() => setFailed(previous => [...previous, images[currentIndex]])}
+          onClick={(e) => e.stopPropagation()}
+        />
+      )}
 
       {/* Next button */}
       {images.length > 1 && (
