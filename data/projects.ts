@@ -1,4 +1,4 @@
-import { img, R2_BASE } from "../lib/constants";
+import { img } from "../lib/constants";
 
 export interface Project {
   title: string;

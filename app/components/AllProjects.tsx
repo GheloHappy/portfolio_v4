@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import allProjects from "../../data/projects";
+import ProjectCover from "./ProjectCover";
 import TechIcon from "./TechIcon";
 import ImageGallery from "./ImageGallery";
 
@@ -32,28 +33,7 @@ export default function AllProjects() {
               }
             }}
           >
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-48 w-full object-cover sm:h-48"
-              />
-            ) : (
-              <div className="flex h-48 items-center justify-center bg-gradient-to-br from-primary/20 via-primary/10 to-blue-500/10 sm:h-48">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1}
-                  className="h-12 w-12 text-muted/40"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <path d="m21 15-5-5L5 21" />
-                </svg>
-              </div>
-            )}
+            <ProjectCover src={project.image} title={project.title} number={index + 1} />
 
             <div className="flex flex-1 flex-col p-6">
               <h2 className="text-xl font-semibold text-text">

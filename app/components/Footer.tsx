@@ -1,3 +1,4 @@
+import Link from "next/link";
 import profile from "../../data/profile";
 
 const footerNavLinks = [
@@ -17,15 +18,13 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-3">
           {/* Brand */}
           <div>
-            <a
+            <Link
               href="/#home"
-              className="flex items-center gap-2 text-xl font-bold tracking-tight text-text transition-colors hover:text-primary"
+              className="monogram"
+              aria-label={profile.name}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-primary text-lg font-bold text-primary">
-                G
-              </span>
-              {profile.name}
-            </a>
+              G<span>M</span>
+            </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {profile.role}. Building scalable web, desktop and mobile
               applications that deliver real business value.
